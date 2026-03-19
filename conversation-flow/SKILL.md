@@ -70,8 +70,21 @@ End Node (hang up)
 | Type | Purpose | Has Edges? |
 |------|---------|------------|
 | `conversation` | Ask questions, gather info, have dialogue | Yes |
-| `tool_call` | Execute a tool (API call, transfer, etc.) | Yes |
 | `end` | Terminate the call | No |
+| `function` | Execute a tool (API call) | Yes |
+| `code` | Run JavaScript code | Yes |
+| `transfer_call` | Transfer to another phone number | Yes (failure) |
+| `press_digit` | Press DTMF digits (IVR navigation) | Yes |
+| `branch` | Conditional routing without conversation | Yes |
+| `sms` | Send a text message | Yes (success/fail) |
+| `extract_dynamic_variables` | Extract structured data from conversation | Yes |
+| `agent_swap` | Swap to a different agent mid-call | Yes (failure) |
+| `mcp` | Call an MCP server tool | Yes |
+| `component` | Execute a reusable sub-flow | Yes |
+| `bridge_transfer` | Bridge in warm transfer | No |
+| `cancel_transfer` | Cancel a warm transfer | No |
+
+See `api-reference/conversation-flows.md` for full schemas of every node type.
 
 ### Instruction Types
 
